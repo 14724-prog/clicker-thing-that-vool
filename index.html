@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Clicker</title>
+</head>
+<body style="text-align:center;font-family:Arial;">
+
+<h2>Auto Clicker</h2>
+
+<button onclick="toggleClick()" style="font-size:20px;padding:10px;">
+  Start / Stop
+</button>
+
+<p id="status">Status: OFF</p>
+
+<br><br>
+
+<label>Speed (Clicks Per Second):</label>
+<br>
+<input type="range" min="1" max="50" value="10" id="speed">
+<p id="speedDisplay">10 CPS</p>
+
+<script>
+let clicking = false;
+let interval;
+
+const speedSlider = document.getElementById("speed");
+const speedDisplay = document.getElementById("speedDisplay");
+
+speedSlider.oninput = function() {
+  speedDisplay.innerText = this.value + " CPS";
+
+  // if running, restart interval with new speed
+  if (clicking) {
+    clearInterval(interval);
+    startClicking();
+  }
+};
+
+function toggleClick() {
+  clicking = !clicking;
+
+  if (clicking) {
+    document.getElementById("status").innerText = "Status: ON";
+    startClicking();
+  } else {
+    document.getElementById("status").innerText = "Status: OFF";
+    clearInterval(interval);
+  }
+}
+
+function startClicking() {
+  let cps = speedSlider.value;
+  let delay = 1000 / cps;
+
+  interval = setInterval(() => {
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+
+    let el = document.elementFromPoint(x, y);
+    if (el) el.click();
+  }, delay);
+}
+</script>
+
+</body>
+</html>
